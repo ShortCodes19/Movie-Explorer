@@ -11,7 +11,7 @@ const MovieDetails = () => {
   const { loading, error, data: details, fetchMovie } = useMovie();
   const { favorites, addFavorite } = useContext(FavoritesContext);
 
-  const API = `https://www.omdbapi.com/?apikey=80e0d557&i=${id}`;
+  const API = `/api/movies?i=${encodeURIComponent(id)}`;
 
   useEffect(() => {
     if (!id) return;

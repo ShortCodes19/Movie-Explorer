@@ -13,7 +13,7 @@ const MovieSearch = () => {
   const { loading, error, data: movie, fetchMovie } = useMovie();
 
   const searhMovie = (term, pageNumber) => {
-    const API = `https://www.omdbapi.com/?apikey=80e0d557&s=${encodeURIComponent(term)}&page=${pageNumber}`;
+    const API = `/api/movies?s=${encodeURIComponent(term)}&page=${pageNumber}`;
 
     fetchMovie(API);
   };
