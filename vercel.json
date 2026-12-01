@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/search", "destination": "/index.html" },
+    { "source": "/details/:id", "destination": "/index.html" },
+    { "source": "/favorites", "destination": "/index.html" }
+  ]
+}

@@ -47,15 +47,20 @@ Vite forwards `/api` requests to OMDb through a development middleware that read
 
 ## Production deployment
 
-Deploy to a Node.js host that can run the included server. Set `OMDB_API_KEY` in the host's server-side environment settings, then build and start the app:
+Deploy the project to Vercel. In the Vercel project settings, add `OMDB_API_KEY` under **Settings → Environment Variables** for the environments where you deploy. The key is used only by the `/api/movies` serverless function and is never exposed to browser code. Then deploy the project; Vercel builds the Vite frontend and serves `api/movies.js` as the API function. The included `vercel.json` rewrites the React routes to `index.html` while leaving `/api/*` requests on their function route.
 
 ```sh
 npm ci
 npm run build
-npm start
 ```
 
-The server listens on `PORT` (default `3001`), serves the production build from `dist/`, and forwards `/api/movies` requests to OMDb. A static-only host cannot run this protected API proxy unless you deploy the API separately and configure the frontend to use it.
+To run Vercel's local development environment, install or use the Vercel CLI and run:
+
+```sh
+npx vercel dev
+```
+
+Make sure `OMDB_API_KEY` is available to the local Vercel process (for example, via `vercel env pull` or your shell environment). The regular `npm run dev` workflow also remains available and uses `.env` through the Vite development middleware.
 
 Keep real credentials in the ignored local `.env` file or your host's secret environment settings. Never put credentials in `.env.example` or variables prefixed with `VITE_`, because Vite exposes those values to browser code.
 
