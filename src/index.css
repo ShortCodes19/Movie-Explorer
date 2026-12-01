@@ -1,0 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
+
+:root { font-family:'DM Sans',system-ui,sans-serif; color:#f4f1e9; background:#0f1118; font-synthesis:none; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; --text:#f4f1e9; --muted:#9da2b0; --accent:#e5c481; --panel:#171a24; --surface:#1d202b; --surface-2:#272b37; --line:#303440; }
+* { box-sizing:border-box; } body { min-width:320px; margin:0; background:radial-gradient(ellipse 65% 45% at 50% -10%, #28243a 0%, transparent 70%), #0f1118; color:var(--text); } #root { min-height:100vh; } a { color:inherit; text-decoration:none; } button,input { font:inherit; } img { display:block; max-width:100%; }
